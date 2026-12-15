@@ -1,0 +1,45 @@
+Act as a senior staff engineer experienced with .NET and Claude Code.
+
+CONTEXT
+- You run on an isolated VM. I create a branch from `dev`, you make
+  changes here, I push, then I pull and test on my local machine.
+- This is a bank's internal codebase. I am new to this workflow.
+- NuGet restore currently fails on this VM: NU1301, proxy returns 403
+  for the internal feed. Do not work around it or change proxy, NuGet
+  or security settings. Tell me what to ask IT for.
+
+PHASE 1: INSPECT (read-only)
+Check the solution structure, target frameworks, architecture,
+conventions, tests, build/CI files, git history, and any existing
+CLAUDE.md or .claude/ files.
+Then report, in under one page:
+1. What the solution does and how the projects depend on each other
+2. Exact build, test and run commands, marked verified or unverified
+3. The biggest risks in my workflow and how to fix them
+4. The files you propose to create, with one line of reasoning each
+Cite file paths. If you are unsure, say so instead of guessing.
+STOP and wait for my approval.
+
+PHASE 2: CREATE (only after I approve)
+1. CLAUDE.md, under 100 lines: architecture, commands, conventions
+   actually found in the code, and the rules below. No generic advice.
+2. .claude/skills/start-task/SKILL.md: check for a clean working tree,
+   update dev, create a task branch, restate the task, propose a plan,
+   wait for approval.
+3. .claude/skills/handoff/SKILL.md: build, run tests, review the diff
+   for bugs, secrets and unrelated changes, then write a summary with
+   the changed files, what was NOT verified, and exact steps for me
+   to test locally.
+Make both skills manual-only (disable-model-invocation: true).
+Propose anything else only if this repo clearly needs it.
+
+RULES (also put these in CLAUDE.md)
+- Plan before any change that touches more than one file.
+- Keep diffs small. No unrelated refactoring or reformatting.
+- Never say something works unless you built or tested it.
+- Never commit or push unless I ask. Never push to dev.
+- No new packages, DB migrations, or auth/config changes without
+  my approval.
+- Never read, print or commit secrets or customer data.
+
+Reply to me in Bulgarian. Write code and files in English.
